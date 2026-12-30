@@ -1,0 +1,6 @@
+preview-*.png
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+node_modules/
