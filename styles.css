@@ -198,32 +198,33 @@ a:hover { color: var(--amber-cta-hover); }
 .nav {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 12px;
   margin-left: auto;
 }
 .nav-list {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 .nav-link {
   display: inline-block;
-  padding: 8px 11px;
-  font-size: 14.5px;
+  padding: 8px 8px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--ink);
   text-decoration: none;
   border-radius: 3px;
   position: relative;
+  white-space: nowrap;
 }
 .nav-link:hover { color: var(--navy); background: var(--canvas); }
 .nav-link::after {
   content: "";
   position: absolute;
-  left: 11px; right: 11px; bottom: 3px;
+  left: 8px; right: 8px; bottom: 3px;
   height: 2px;
   background: var(--amber);
   transform: scaleX(0);
@@ -278,7 +279,9 @@ a:hover { color: var(--amber-cta-hover); }
 .btn:active { transform: translateY(1px); }
 .btn .ico { flex: none; }
 .btn-lg { min-height: 52px; padding: 0 24px; font-size: 15.5px; }
+.header-cta { padding: 0 15px; font-size: 14.5px; }
 .btn-block { width: 100%; }
+.header-cta { white-space: nowrap; }
 
 .btn-amber { background: var(--amber-cta); color: #fff; }
 .btn-amber:hover { background: var(--amber-cta-hover); color: #fff; }
@@ -413,7 +416,7 @@ a:hover { color: var(--amber-cta-hover); }
    Секции
    -------------------------------------------------------------------------- */
 .section { padding: 92px 0; background: var(--canvas); }
-#catalog, #calculator, #about, #projects, #delivery, #mills, #faq, #inquiry, #articles {
+#catalog, #calculator, #about, #projects, #delivery, #mills, #export, #faq, #inquiry, #articles {
   scroll-margin-top: 92px;
 }
 .scroll-hint { display: none; }
@@ -1775,4 +1778,251 @@ a.contact-value:hover { color: var(--amber-ink); text-decoration: underline; }
   .beams-block { padding: 18px 14px; }
   .beam-item { padding: 12px 12px; }
   .stock-badge { display: inline-block; margin-left: 6px; }
+}
+
+/* --------------------------------------------------------------------------
+   Другие направления экспорта (металл, сера, закупка под заказ)
+   -------------------------------------------------------------------------- */
+.export-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.export-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 26px 24px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--amber);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.export-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background: var(--navy);
+  color: #fff;
+  flex: none;
+}
+.export-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+.export-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--navy);
+}
+.export-tag {
+  padding: 3px 9px;
+  border-radius: 2px;
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.export-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  flex: 1;
+}
+.export-card .btn {
+  align-self: flex-start;
+  min-height: 42px;
+  font-size: 14px;
+}
+@media (max-width: 920px) {
+  .export-grid { grid-template-columns: 1fr; }
+}
+
+/* --------------------------------------------------------------------------
+   Логотип бренда (монограмма «АИ»)
+   -------------------------------------------------------------------------- */
+.brand-logo {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.logo--footer .brand-logo { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); }
+
+/* --------------------------------------------------------------------------
+   Переключатель языков (RU | TJ | FA)
+   -------------------------------------------------------------------------- */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--canvas);
+  flex: none;
+}
+.lang-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--navy);
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.lang-link:hover { background: var(--amber-soft); color: var(--amber-ink); }
+.lang-link.is-active,
+.lang-link.is-active:hover {
+  background: var(--amber-cta);
+  color: #fff;
+}
+.lang-link[lang="fa"] { font-family: "Vazirmatn", var(--sans); font-size: 13px; padding-top: 2px; }
+
+@media (max-width: 1340px) and (min-width: 1081px) {
+  .header-inner { gap: 12px; }
+  .nav { gap: 8px; }
+  .nav-list { gap: 0; }
+  .nav-link { padding: 8px 5px; font-size: 12.8px; }
+  .nav-link::after { left: 5px; right: 5px; }
+  .header-cta { padding: 0 10px; font-size: 13px; }
+  .lang-link { min-width: 30px; padding: 0 6px; font-size: 11.5px; }
+}
+
+@media (max-width: 1080px) {
+  .lang-switch { align-self: flex-start; margin: 2px 0 4px; }
+  .lang-link { min-width: 46px; height: 34px; font-size: 13.5px; }
+}
+
+/* --------------------------------------------------------------------------
+   Тоҷикӣ (tg) — расширенная кириллица
+   -------------------------------------------------------------------------- */
+html[lang="tg"] {
+  --sans: "IBM Plex Sans", "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   فارسی (fa) — RTL: шрифт Vazirmatn и зеркальная вёрстка
+   -------------------------------------------------------------------------- */
+html[lang="fa"] {
+  --sans: "Vazirmatn", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+}
+html[lang="fa"] * { letter-spacing: 0 !important; }
+html[lang="fa"] body { line-height: 1.75; }
+html[lang="fa"] h1, html[lang="fa"] h2, html[lang="fa"] h3, html[lang="fa"] h4 { line-height: 1.4; }
+html[lang="fa"] .hero h1 { line-height: 1.3; }
+html[lang="fa"] .hero-lead, html[lang="fa"] .lead { line-height: 1.8; }
+html[lang="fa"] .logo-name { line-height: 1.35; }
+html[lang="fa"] .field input[type="text"],
+html[lang="fa"] .field input[type="tel"],
+html[lang="fa"] .field select,
+html[lang="fa"] .field textarea { font-family: var(--sans); }
+html[lang="fa"] .result-value,
+html[lang="fa"] .result-sub,
+html[lang="fa"] .ty { font-family: var(--sans); }
+
+[dir="rtl"] .skip-link { left: auto; right: 12px; }
+[dir="rtl"] .hero {
+  background-image:
+    linear-gradient(270deg, rgba(11, 27, 43, 0.96) 0%, rgba(11, 27, 43, 0.9) 34%, rgba(11, 27, 43, 0.6) 62%, rgba(11, 27, 43, 0.28) 100%),
+    linear-gradient(180deg, rgba(11, 27, 43, 0.25) 0%, rgba(11, 27, 43, 0) 30%, rgba(11, 27, 43, 0.55) 100%),
+    url("assets/hero-rebar.jpg");
+}
+[dir="rtl"] .hero-price-note {
+  border-left: 0;
+  padding-left: 0;
+  border-right: 2px solid var(--amber);
+  padding-right: 14px;
+}
+[dir="rtl"] .nav { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .nav-link::after { transform-origin: right; }
+[dir="rtl"] .menu-toggle { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .spec-item {
+  padding: 22px 0 22px 24px;
+  border-right: 0;
+  margin-right: 0;
+  border-left: 1px solid var(--line);
+  margin-left: 24px;
+}
+[dir="rtl"] .spec-item:last-child { border-left: 0; margin-left: 0; padding-left: 0; }
+[dir="rtl"] .spec-table thead th { text-align: right; }
+[dir="rtl"] .spec-table thead th.num,
+[dir="rtl"] .spec-table .num { text-align: left; }
+[dir="rtl"] .stock-badge { margin-left: 0; margin-right: 8px; }
+[dir="rtl"] .stock-strip {
+  border-left: 1px solid var(--line);
+  border-right: 3px solid var(--amber);
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+[dir="rtl"] .field select {
+  padding-right: 13px;
+  padding-left: 40px;
+  background-position: left 14px center;
+}
+[dir="rtl"] .seg label + input + label { border-left: 0; border-right: 1px solid var(--field-line); }
+[dir="rtl"] .qty-wrap input { padding-right: 13px !important; padding-left: 54px !important; }
+[dir="rtl"] .qty-unit { right: auto; left: 14px; }
+[dir="rtl"] .result-grid dd { text-align: left; }
+[dir="rtl"] .timeline { border-left: 0; border-right: 2px solid var(--line); }
+[dir="rtl"] .timeline-item { padding: 0 22px 22px 0; }
+[dir="rtl"] .timeline-item::before { left: auto; right: -6px; }
+[dir="rtl"] .step {
+  padding: 20px 0 4px 22px;
+  border-right: 0;
+  margin-right: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  margin-left: 22px;
+}
+[dir="rtl"] .step:last-child { border-left: 0; margin-left: 0; padding-left: 0; }
+[dir="rtl"] .faq-item summary { padding: 20px 0 20px 46px; }
+[dir="rtl"] .faq-item summary::after { right: auto; left: 6px; }
+[dir="rtl"] .faq-body { padding: 0 0 22px 46px; }
+[dir="rtl"] .doc .ico { margin-top: 6px; }
+[dir="rtl"] .footer-head { letter-spacing: 0; }
+[dir="rtl"] [data-phone-display] { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] a[href*="instagram.com"] { direction: ltr; unicode-bidi: isolate; text-align: right; }
+
+
+@media (max-width: 1080px) {
+  [dir="rtl"] .step { border-left: 0; margin-left: 0; padding-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+  [dir="rtl"] .step:first-child { border-top: 1px solid rgba(255, 255, 255, 0.2); }
+}
+@media (max-width: 920px) {
+  [dir="rtl"] .spec-item { padding: 16px 0 16px 16px; margin-left: 16px; margin-right: 0; }
+  [dir="rtl"] .spec-item:nth-child(2n) { border-left: 0; margin-left: 0; padding-left: 0; }
+}
+@media (max-width: 640px) {
+  [dir="rtl"] .hero {
+    background-image:
+      linear-gradient(180deg, rgba(11, 27, 43, 0.93) 0%, rgba(11, 27, 43, 0.86) 55%, rgba(11, 27, 43, 0.78) 100%),
+      url("assets/hero-rebar.jpg");
+  }
+  [dir="rtl"] .spec-item { padding-left: 12px !important; padding-right: 0 !important; }
+  [dir="rtl"] .faq-item summary { padding-left: 40px; padding-right: 0; }
+  [dir="rtl"] .faq-body { padding-left: 0; }
+  [dir="rtl"] .step { padding: 16px 0 16px; }
 }

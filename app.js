@@ -1,6 +1,8 @@
 /* ==========================================================================
    Арматура Иран — armaturairan.ir
    Настройки контактов — в одном месте (CONFIG ниже).
+   Язык страницы берётся из <html lang="ru|tg|fa"> — все динамические
+   подписи, числа и сообщения WhatsApp подставляются на нужном языке.
    ========================================================================== */
 
 const CONFIG = {
@@ -14,11 +16,172 @@ const CONFIG = {
   /* Email для запросов (временно; можно заменить в любой момент) */
   EMAIL: "export@armaturairan.ir",
 
-  /* Запасной канал Telegram (placeholder — укажите реальный аккаунт) */
+  /* Запасной канал Telegram */
   TELEGRAM_URL: "https://t.me/+989982299316"
 };
 
 window.ARMATURA_CONFIG = CONFIG;
+
+/* --- Язык страницы -------------------------------------------------------- */
+
+const LANG = (document.documentElement.lang || "ru").toLowerCase().split("-")[0];
+
+const I18N = {
+  ru: {
+    locale: "ru-RU",
+    mills: {
+      isfahan:  { name: "Зоб Ахан Исфахан", latin: "Zob Ahan Esfahan" },
+      khorasan: { name: "Фулад Хорасан",    latin: "Khorasan Steel" },
+      semnan:   { name: "Фулад Семнан",     latin: "Semnan Steel" },
+      arian:    { name: "Ариан Фулад",      latin: "Arian Steel" },
+      kerman:   { name: "Фулад Керман",     latin: "Kerman Steel" }
+    },
+    shown: (n) => "Показано позиций: " + n + ". ",
+    rowMsg: (name, latin, d) =>
+      "Здравствуйте! Интересует арматура из Ирана: завод " + name + (latin ? " (" + latin + ")" : "") +
+      ", диаметр Ø" + d + " мм, класс A3 / A500C, длина 12 м. Подскажите, пожалуйста, актуальную цену и наличие.",
+    qtyTons: "Количество, тонн",
+    qtyPcs: "Количество, штук (12 м)",
+    unitTons: "т",
+    unitPcs: "шт",
+    helpTons: "Можно указывать дробные значения, например 20,5",
+    helpPcs: "Целое число стержней длиной 12 м",
+    unitKg: "кг",
+    pos: (d) => "Ø " + d + " мм · A3 / A500C · 12 м",
+    cityUnset: "Не указан",
+    note: (w, per) => "1 стержень — " + w + " кг · в 1 тонне — " + per + " шт.",
+    calcMsg: (d, tons, bars, city) => {
+      const lines = [
+        "Здравствуйте! Нужна арматура из Ирана — прошу актуальную цену.",
+        "",
+        "Диаметр: Ø" + d + " мм, класс A3 / A500C, длина 12 м",
+        "Объём: " + tons + " т (≈ " + bars + " шт. по 12 м)"
+      ];
+      if (city) lines.push("Город доставки: " + city);
+      return lines.join("\n");
+    },
+    formMsg: (v) => {
+      const lines = ["Здравствуйте! Запрос коммерческого предложения на арматуру из Ирана.", ""];
+      lines.push("Имя: " + v.name);
+      if (v.company) lines.push("Компания: " + v.company);
+      lines.push("Телефон / WhatsApp: " + v.phone);
+      if (v.city) lines.push("Город доставки: " + v.city);
+      lines.push("Диаметр: " + (v.diameter ? "Ø" + v.diameter + " мм" : "несколько диаметров"));
+      if (v.volume) lines.push("Объём: " + v.volume + " т");
+      if (v.comment) lines.push("Комментарий: " + v.comment);
+      return lines.join("\n");
+    },
+    formOpened: "Открываем WhatsApp с готовым сообщением. Если окно не появилось — ",
+    formReady: "Готовое сообщение сформировано. ",
+    formLink: "открыть WhatsApp с запросом",
+    menuOpen: "Открыть меню",
+    menuClose: "Закрыть меню"
+  },
+
+  tg: {
+    locale: "ru-RU",
+    mills: {
+      isfahan:  { name: "Зоб Аҳан Исфаҳон", latin: "Zob Ahan Esfahan" },
+      khorasan: { name: "Фулад Хуросон",    latin: "Khorasan Steel" },
+      semnan:   { name: "Фулад Семнон",     latin: "Semnan Steel" },
+      arian:    { name: "Ариан Фулад",      latin: "Arian Steel" },
+      kerman:   { name: "Фулад Кирмон",     latin: "Kerman Steel" }
+    },
+    shown: (n) => "Мавқеъҳо: " + n + ". ",
+    rowMsg: (name, latin, d) =>
+      "Салом! Ман ба арматура аз Эрон шавқ дорам: заводи " + name + (latin ? " (" + latin + ")" : "") +
+      ", диаметр Ø" + d + " мм, синфи A3 / A500C, дарозии 12 м. Лутфан нархи ҷорӣ ва мавҷудиро гӯед.",
+    qtyTons: "Миқдор, тонна",
+    qtyPcs: "Миқдор, дона (12 м)",
+    unitTons: "т",
+    unitPcs: "дона",
+    helpTons: "Қиматҳои касриро низ нишон додан мумкин аст, масалан 20,5",
+    helpPcs: "Шумораи бутуни меҳварҳои 12-метрӣ",
+    unitKg: "кг",
+    pos: (d) => "Ø " + d + " мм · A3 / A500C · 12 м",
+    cityUnset: "Нишон дода нашудааст",
+    note: (w, per) => "1 меҳвар — " + w + " кг · дар 1 тонна — " + per + " дона.",
+    calcMsg: (d, tons, bars, city) => {
+      const lines = [
+        "Салом! Ба арматура аз Эрон ниёз дорам — лутфан нархи ҷориро гӯед.",
+        "",
+        "Диаметр: Ø" + d + " мм, синф A3 / A500C, дарозӣ 12 м",
+        "Ҳаҷм: " + tons + " т (≈ " + bars + " дона, 12 м)"
+      ];
+      if (city) lines.push("Шаҳри расонидан: " + city);
+      return lines.join("\n");
+    },
+    formMsg: (v) => {
+      const lines = ["Салом! Дархости пешниҳоди тиҷоратӣ барои арматура аз Эрон.", ""];
+      lines.push("Ном: " + v.name);
+      if (v.company) lines.push("Ширкат: " + v.company);
+      lines.push("Телефон / WhatsApp: " + v.phone);
+      if (v.city) lines.push("Шаҳри расонидан: " + v.city);
+      lines.push("Диаметр: " + (v.diameter ? "Ø" + v.diameter + " мм" : "якчанд диаметр"));
+      if (v.volume) lines.push("Ҳаҷм: " + v.volume + " т");
+      if (v.comment) lines.push("Тавзеҳ: " + v.comment);
+      return lines.join("\n");
+    },
+    formOpened: "WhatsApp бо паёми омода кушода мешавад. Агар равзана кушода нашавад — ",
+    formReady: "Паёми омода тартиб дода шуд. ",
+    formLink: "кушодани WhatsApp бо дархост",
+    menuOpen: "Кушодани меню",
+    menuClose: "Пӯшидани меню"
+  },
+
+  fa: {
+    locale: "fa-IR",
+    mills: {
+      isfahan:  { name: "ذوب آهن اصفهان", latin: "Zob Ahan Esfahan" },
+      khorasan: { name: "فولاد خراسان",  latin: "Khorasan Steel" },
+      semnan:   { name: "فولاد سمنان",    latin: "Semnan Steel" },
+      arian:    { name: "فولاد آرین",     latin: "Arian Steel" },
+      kerman:   { name: "فولاد کرمان",    latin: "Kerman Steel" }
+    },
+    shown: (n) => "نمایش " + n + " ردیف. ",
+    rowMsg: (name, latin, d) =>
+      "سلام! آرماتور از ایران لازم دارم: کارخانه " + name + (latin ? " (" + latin + ")" : "") +
+      "، قطر Ø" + d + " میلی‌متر، کلاس A3 / A500C، طول 12 متر. لطفاً قیمت روز و موجودی را اعلام کنید.",
+    qtyTons: "تعداد، تن",
+    qtyPcs: "تعداد، شاخه (12 متر)",
+    unitTons: "تن",
+    unitPcs: "شاخه",
+    helpTons: "عدد اعشاری هم می‌توانید بنویسید، مثلاً 20.5",
+    helpPcs: "عدد صحیح شاخه‌های 12 متری",
+    unitKg: "کیلوگرم",
+    pos: (d) => "Ø " + d + " میلی‌متر · A3 / A500C · 12 متر",
+    cityUnset: "انتخاب نشده",
+    note: (w, per) => "هر شاخه — " + w + " کیلوگرم · در هر تن — " + per + " شاخه.",
+    calcMsg: (d, tons, bars, city) => {
+      const lines = [
+        "سلام! آرماتور از ایران لازم دارم — لطفاً قیمت روز را اعلام کنید.",
+        "",
+        "قطر: Ø" + d + " میلی‌متر، کلاس A3 / A500C، طول 12 متر",
+        "حجم: " + tons + " تن (تقریباً " + bars + " شاخه 12 متری)"
+      ];
+      if (city) lines.push("شهر مقصد: " + city);
+      return lines.join("\n");
+    },
+    formMsg: (v) => {
+      const lines = ["سلام! درخواست پیشنهاد قیمت برای آرماتور از ایران.", ""];
+      lines.push("نام: " + v.name);
+      if (v.company) lines.push("شرکت: " + v.company);
+      lines.push("تلفن / واتس‌اپ: " + v.phone);
+      if (v.city) lines.push("شهر مقصد: " + v.city);
+      lines.push("قطر: " + (v.diameter ? "Ø" + v.diameter + " میلی‌متر" : "چند قطر"));
+      if (v.volume) lines.push("حجم: " + v.volume + " تن");
+      if (v.comment) lines.push("توضیحات: " + v.comment);
+      return lines.join("\n");
+    },
+    formOpened: "واتس‌اپ با پیام آماده باز می‌شود. اگر پنجره باز نشد — ",
+    formReady: "پیام آماده ساخته شد. ",
+    formLink: "باز کردن واتس‌اپ با درخواست",
+    menuOpen: "باز کردن منو",
+    menuClose: "بستن منو"
+  }
+};
+
+const T = I18N[LANG] || I18N.ru;
 
 /* --- Данные каталога ---------------------------------------------------- */
 
@@ -36,32 +199,32 @@ const DIAMETERS = [
   { d: 32, w: 75.72 }
 ];
 
-const MILLS = {
-  isfahan:  { name: "Зоб Ахан Исфахан", latin: "Zob Ahan Esfahan" },
-  khorasan: { name: "Фулад Хорасан",    latin: "Khorasan Steel" },
-  semnan:   { name: "Фулад Семнан",     latin: "Semnan Steel" },
-  arian:    { name: "Ариан Фулад",      latin: "Arian Steel" },
-  kerman:   { name: "Фулад Керман",     latin: "Kerman Steel" }
-};
-
 const REBAR_GRADE = "A3 / A500C";
 const BAR_LENGTH_M = 12;
 
 /* --- Вспомогательные функции ------------------------------------------- */
 
 const fmtNum = (value, minFrac, maxFrac) =>
-  new Intl.NumberFormat("ru-RU", {
+  new Intl.NumberFormat(T.locale, {
     minimumFractionDigits: minFrac,
     maximumFractionDigits: maxFrac
   }).format(value);
 
-const cleanSpaces = (str) => String(str).replace(/[\u00A0\u202F]/g, " ");
+const cleanSpaces = (str) => String(str).replace(/[\u00A0\u202F]/g, " ").replace(/\s{2,}/g, " ").trim();
+
+/* Приводим персидские/арабские цифры и разделители к латинским */
+const normalizeDigits = (raw) =>
+  String(raw || "")
+    .replace(/[۰-۹]/g, (c) => String(c.charCodeAt(0) - 0x06F0))
+    .replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x0660))
+    .replace(/[٫،]/g, ".")
+    .replace(/٬/g, "");
 
 const waLink = (text) =>
   "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + (text ? "?text=" + encodeURIComponent(text) : "");
 
 const parseQty = (raw) => {
-  const normalized = String(raw || "").replace(/\s+/g, "").replace(",", ".").replace(/[^\d.]/g, "");
+  const normalized = normalizeDigits(raw).replace(/\s+/g, "").replace(",", ".").replace(/[^\d.]/g, "");
   const n = parseFloat(normalized);
   return Number.isFinite(n) && n > 0 ? n : 0;
 };
@@ -98,13 +261,8 @@ function applyConfig() {
 /* --- Каталог: фильтр по заводу и кнопки «Узнать цену» ------------------- */
 
 function rowMessage(millId, diameter) {
-  const mill = MILLS[millId] || { name: millId, latin: "" };
-  const latin = mill.latin ? " (" + mill.latin + ")" : "";
-  return (
-    "Здравствуйте! Интересует арматура из Ирана: завод " + mill.name + latin +
-    ", диаметр Ø" + diameter + " мм, класс " + REBAR_GRADE + ", длина " + BAR_LENGTH_M + " м. " +
-    "Подскажите, пожалуйста, актуальную цену и наличие."
-  );
+  const mill = T.mills[millId] || { name: millId, latin: "" };
+  return T.rowMsg(mill.name, mill.latin, diameter);
 }
 
 function initCatalog() {
@@ -115,7 +273,7 @@ function initCatalog() {
 
   const updateCount = (n) => {
     if (tableNote) {
-      tableNote.textContent = "Показано позиций: " + n + ". " + noteBase;
+      tableNote.textContent = T.shown(n) + noteBase;
     }
   };
 
@@ -183,13 +341,13 @@ function initCalculator() {
   const updateLabels = () => {
     const mode = getMode();
     if (mode === "tons") {
-      qtyLabel.textContent = "Количество, тонн";
-      qtyUnit.textContent = "т";
-      calcHelp.textContent = "Можно указывать дробные значения, например 20,5";
+      qtyLabel.textContent = T.qtyTons;
+      qtyUnit.textContent = T.unitTons;
+      calcHelp.textContent = T.helpTons;
     } else {
-      qtyLabel.textContent = "Количество, штук (12 м)";
-      qtyUnit.textContent = "шт";
-      calcHelp.textContent = "Целое число стержней длиной 12 м";
+      qtyLabel.textContent = T.qtyPcs;
+      qtyUnit.textContent = T.unitPcs;
+      calcHelp.textContent = T.helpPcs;
     }
   };
 
@@ -222,26 +380,17 @@ function initCalculator() {
       tons >= 100 ? fmtNum(tons, 1, 1)
       : tons >= 1 ? fmtNum(tons, 2, 2)
       : tons > 0 ? fmtNum(tons, 4, 4)
-      : "0";
-    resTons.textContent = tonsText + " т";
+      : fmtNum(0, 0, 0);
+    resTons.textContent = tonsText + " " + T.unitTons;
     resKg.textContent =
-      (weightKg >= 10 ? fmtNum(weightKg, 0, 0) : fmtNum(weightKg, 0, 2)) + " кг";
-    resBars.textContent = fmtNum(bars, 0, 0) + " шт";
-    resPos.textContent = "Ø " + diameter.d + " мм · " + REBAR_GRADE + " · " + BAR_LENGTH_M + " м";
-    resCity.textContent = city || "Не указан";
-    resNote.textContent =
-      "1 стержень — " + fmtNum(diameter.w, 2, 2) + " кг · в 1 тонне — " +
-      fmtNum(1000 / diameter.w, 1, 1) + " шт.";
+      (weightKg >= 10 ? fmtNum(weightKg, 0, 0) : fmtNum(weightKg, 0, 2)) + " " + T.unitKg;
+    resBars.textContent = fmtNum(bars, 0, 0) + " " + T.unitPcs;
+    resPos.textContent = T.pos(diameter.d);
+    resCity.textContent = city || T.cityUnset;
+    resNote.textContent = T.note(fmtNum(diameter.w, 2, 2), fmtNum(1000 / diameter.w, 1, 1));
 
     if (valid) {
-      const lines = [
-        "Здравствуйте! Нужна арматура из Ирана — прошу актуальную цену.",
-        "",
-        "Диаметр: Ø" + diameter.d + " мм, класс " + REBAR_GRADE + ", длина " + BAR_LENGTH_M + " м",
-        "Объём: " + cleanSpaces(tonsText) + " т (≈ " + cleanSpaces(fmtNum(bars, 0, 0)) + " шт. по 12 м)"
-      ];
-      if (city) lines.push("Город доставки: " + city);
-      calcWa.setAttribute("href", waLink(lines.join("\n")));
+      calcWa.setAttribute("href", waLink(T.calcMsg(diameter.d, cleanSpaces(tonsText), cleanSpaces(fmtNum(bars, 0, 0)), city)));
       calcWa.removeAttribute("aria-disabled");
     } else {
       calcWa.setAttribute("href", waLink(""));
@@ -261,7 +410,7 @@ function initCalculator() {
           if (nextMode === "pcs") {
             qtyInput.value = String(prev.bars);
           } else {
-            qtyInput.value = fmtNum(prev.tons, 0, 2).replace(/[\s\u00A0\u202F]/g, "");
+            qtyInput.value = String(Number(prev.tons.toFixed(2)));
           }
         }
       }
@@ -291,30 +440,29 @@ function initForm() {
     const data = new FormData(form);
     const val = (key) => String(data.get(key) || "").trim();
 
-    const lines = ["Здравствуйте! Запрос коммерческого предложения на арматуру из Ирана.", ""];
-    lines.push("Имя: " + val("name"));
-    if (val("company")) lines.push("Компания: " + val("company"));
-    lines.push("Телефон / WhatsApp: " + val("phone"));
-    if (val("city")) lines.push("Город доставки: " + val("city"));
-    lines.push("Диаметр: " + (val("diameter") ? "Ø" + val("diameter") + " мм" : "несколько диаметров"));
-    if (val("volume")) lines.push("Объём: " + val("volume") + " т");
-    if (val("comment")) lines.push("Комментарий: " + val("comment"));
+    const msg = T.formMsg({
+      name: val("name"),
+      company: val("company"),
+      phone: val("phone"),
+      city: val("city"),
+      diameter: val("diameter"),
+      volume: val("volume"),
+      comment: val("comment")
+    });
 
-    const url = waLink(lines.join("\n"));
+    const url = waLink(msg);
     const opened = window.open(url, "_blank", "noopener");
 
     status.textContent = "";
     const span = document.createElement("span");
-    span.textContent = opened
-      ? "Открываем WhatsApp с готовым сообщением. Если окно не появилось — "
-      : "Готовое сообщение сформировано. ";
+    span.textContent = opened ? T.formOpened : T.formReady;
     status.appendChild(span);
 
     const link = document.createElement("a");
     link.href = url;
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = "открыть WhatsApp с запросом";
+    link.textContent = T.formLink;
     status.appendChild(link);
   });
 }
@@ -329,13 +477,13 @@ function initMenu() {
   const closeMenu = () => {
     header.classList.remove("is-open");
     toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Открыть меню");
+    toggle.setAttribute("aria-label", T.menuOpen);
   };
 
   toggle.addEventListener("click", () => {
     const open = header.classList.toggle("is-open");
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+    toggle.setAttribute("aria-label", open ? T.menuClose : T.menuOpen);
   });
 
   header.querySelectorAll(".nav a").forEach((a) => {
