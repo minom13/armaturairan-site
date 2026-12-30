@@ -40,7 +40,8 @@ const MILLS = {
   isfahan:  { name: "Зоб Ахан Исфахан", latin: "Zob Ahan Esfahan" },
   khorasan: { name: "Фулад Хорасан",    latin: "Khorasan Steel" },
   semnan:   { name: "Фулад Семнан",     latin: "Semnan Steel" },
-  arian:    { name: "Ариан Фулад",      latin: "Arian Steel" }
+  arian:    { name: "Ариан Фулад",      latin: "Arian Steel" },
+  kerman:   { name: "Фулад Керман",     latin: "Kerman Steel" }
 };
 
 const REBAR_GRADE = "A3 / A500C";

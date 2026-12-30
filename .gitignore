@@ -4,3 +4,6 @@ Thumbs.db
 *.tmp
 *.swp
 node_modules/
+
+# Локальная заметка об источнике ежедневных цен (не публикуется)
+PRICE_SOURCE.md
