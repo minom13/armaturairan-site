@@ -246,6 +246,16 @@ function applyConfig() {
 
   document.querySelectorAll('a[href^="https://wa.me/"]').forEach((a) => {
     a.setAttribute("href", a.getAttribute("href").replace(/wa\.me\/\d+/, "wa.me/" + CONFIG.WHATSAPP_NUMBER));
+    /* Прямой переход в WhatsApp в одном касании: убираем открытие в новой вкладке и лишний rel */
+    a.removeAttribute("target");
+    const rel = (a.getAttribute("rel") || "")
+      .split(/\s+/)
+      .filter((token) => token && token.toLowerCase() !== "noopener");
+    if (rel.length) {
+      a.setAttribute("rel", rel.join(" "));
+    } else {
+      a.removeAttribute("rel");
+    }
   });
 
   document.querySelectorAll("[data-telegram]").forEach((a) => {
@@ -298,8 +308,8 @@ function initCatalog() {
     const millId = btn.dataset.mill;
     const d = Number(btn.dataset.d);
     btn.setAttribute("href", waLink(rowMessage(millId, d)));
-    btn.setAttribute("target", "_blank");
-    btn.setAttribute("rel", "noopener");
+    btn.removeAttribute("target");
+    btn.removeAttribute("rel");
     btn.addEventListener("click", () => {
       const sel = document.getElementById("calc-diameter");
       if (sel) {
@@ -451,17 +461,18 @@ function initForm() {
     });
 
     const url = waLink(msg);
-    const opened = window.open(url, "_blank", "noopener");
+    /* Прямой переход в WhatsApp без всплывающего окна — иначе мобильные
+       браузеры его блокируют. Запасная ссылка остаётся на случай, если
+       приложение не открылось. */
+    window.location.href = url;
 
     status.textContent = "";
     const span = document.createElement("span");
-    span.textContent = opened ? T.formOpened : T.formReady;
+    span.textContent = T.formOpened;
     status.appendChild(span);
 
     const link = document.createElement("a");
     link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener";
     link.textContent = T.formLink;
     status.appendChild(link);
   });
