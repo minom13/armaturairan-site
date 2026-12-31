@@ -439,6 +439,8 @@ a:hover { color: var(--amber-cta-hover); }
   margin: 0;
 }
 .lead--light { color: rgba(255, 255, 255, 0.76); }
+.lead-link { color: var(--amber-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.lead-link:hover { color: var(--amber-cta-hover); }
 
 /* --------------------------------------------------------------------------
    Каталог
@@ -523,6 +525,28 @@ a:hover { color: var(--amber-cta-hover); }
   font-weight: 500;
   color: var(--navy);
 }
+/* Сравнительная таблица стандартов: текстовые ячейки переносятся по строкам */
+.article-body table.spec-table.compare-table { min-width: 700px; }
+.spec-table.compare-table tbody td {
+  white-space: normal;
+  vertical-align: top;
+  line-height: 1.5;
+  font-size: 13.5px;
+}
+.spec-table.compare-table thead th { white-space: normal; vertical-align: bottom; }
+.spec-table.compare-table tbody th {
+  text-align: left;
+  vertical-align: top;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+  background: #F4F7FB;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--navy);
+  white-space: normal;
+}
+.spec-table.compare-table tbody tr:hover th { background: #EAF1F9; }
 .mill-cell {
   display: flex;
   align-items: center;
@@ -1847,6 +1871,16 @@ a.contact-value:hover { color: var(--amber-ink); text-decoration: underline; }
   min-height: 42px;
   font-size: 14px;
 }
+.export-more {
+  align-self: flex-start;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--amber-ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(212, 98, 36, 0.5);
+  padding-bottom: 1px;
+}
+.export-more:hover { color: var(--amber-cta-hover); border-color: var(--amber-cta); }
 @media (max-width: 920px) {
   .export-grid { grid-template-columns: 1fr; }
 }
