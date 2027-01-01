@@ -17,7 +17,10 @@ const CONFIG = {
   EMAIL: "export@armaturairan.ir",
 
   /* Запасной канал Telegram */
-  TELEGRAM_URL: "https://t.me/+989982299316"
+  TELEGRAM_URL: "https://t.me/+989982299316",
+
+  /* Счётчик Яндекс.Метрики для armaturairan.ir */
+  YM_COUNTER_ID: 116722141
 };
 
 window.ARMATURA_CONFIG = CONFIG;
@@ -265,6 +268,31 @@ const normalizeDigits = (raw) =>
 const waLink = (text) =>
   "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + (text ? "?text=" + encodeURIComponent(text) : "");
 
+/* --- Яндекс.Метрика: цель «клик по WhatsApp» ------------------------------- */
+
+const trackWhatsAppClick = () => {
+  try {
+    if (typeof window.ym === "function") {
+      window.ym(CONFIG.YM_COUNTER_ID, "reachGoal", "whatsapp_click");
+    }
+  } catch (e) {
+    /* Аналитика не должна мешать переходам сайта */
+  }
+};
+
+function initMetrikaGoals() {
+  /* Любой клик по ссылке wa.me (кнопки, карточки каталога, ссылки в тексте) */
+  document.addEventListener(
+    "click",
+    (event) => {
+      const target = event.target;
+      const link = target && target.closest ? target.closest('a[href*="wa.me/"]') : null;
+      if (link) trackWhatsAppClick();
+    },
+    true
+  );
+}
+
 const parseQty = (raw) => {
   const normalized = normalizeDigits(raw).replace(/\s+/g, "").replace(",", ".").replace(/[^\d.]/g, "");
   const n = parseFloat(normalized);
@@ -503,6 +531,7 @@ function initForm() {
     });
 
     const url = waLink(msg);
+    trackWhatsAppClick();
     /* Прямой переход в WhatsApp без всплывающего окна — иначе мобильные
        браузеры его блокируют. Запасная ссылка остаётся на случай, если
        приложение не открылось. */
@@ -661,6 +690,7 @@ function initCallbackPopup() {
     error.hidden = true;
     input.removeAttribute("aria-invalid");
     /* Прямой переход в WhatsApp в том же окне (без новой вкладки) */
+    trackWhatsAppClick();
     dismissCallback();
     window.location.href = waLink(cb.msg(normalized));
   });
@@ -693,4 +723,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initForm();
   initMenu();
   initCallbackPopup();
+  initMetrikaGoals();
 });
