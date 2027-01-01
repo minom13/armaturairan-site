@@ -2060,3 +2060,163 @@ html[lang="fa"] .ty { font-family: var(--sans); }
   [dir="rtl"] .faq-body { padding-left: 0; }
   [dir="rtl"] .step { padding: 16px 0 16px; }
 }
+
+/* --------------------------------------------------------------------------
+   Всплывающая карточка «Обратный звонок» (callback popup)
+   Создаётся скриптом app.js на всех страницах и языках (RU / TJ / FA).
+   -------------------------------------------------------------------------- */
+.cb-popup {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  left: auto;
+  z-index: 120;
+  width: 360px;
+  max-width: calc(100vw - 24px);
+  padding: 20px 22px 18px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--amber);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 48px rgba(11, 27, 43, 0.22), 0 2px 6px rgba(11, 27, 43, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.32s ease, transform 0.32s ease, visibility 0s linear 0.32s;
+}
+.cb-popup.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.32s ease, transform 0.32s ease, visibility 0s;
+}
+.cb-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-right: 30px;
+  margin-bottom: 8px;
+}
+.cb-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--amber);
+}
+.cb-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+.cb-text {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.cb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+}
+.cb-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 13px;
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--field-line);
+  border-radius: 3px;
+  direction: ltr;
+  text-align: left;
+}
+.cb-input::placeholder { color: #7A8BA0; opacity: 1; }
+.cb-input:focus {
+  outline: none;
+  border-color: var(--amber-cta);
+  box-shadow: 0 0 0 3px rgba(212, 98, 36, 0.18);
+}
+.cb-input[aria-invalid="true"] { border-color: #B3261E; }
+.cb-error {
+  margin: -2px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #B3261E;
+}
+.cb-submit { width: 100%; }
+.cb-note {
+  margin: 1px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.cb-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--amber-ink);
+  text-decoration: none;
+}
+.cb-wa:hover { color: var(--amber-cta-hover); text-decoration: underline; }
+.cb-wa .ico { flex: none; }
+.cb-close {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-family: var(--sans);
+  font-size: 21px;
+  line-height: 1;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.cb-close:hover { color: var(--navy); background: var(--canvas); }
+.cb-close:focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; }
+
+[dir="rtl"] .cb-popup { right: auto; left: 24px; }
+[dir="rtl"] .cb-head { padding-right: 0; padding-left: 30px; }
+[dir="rtl"] .cb-close { right: auto; left: 9px; }
+[dir="rtl"] .cb-title,
+[dir="rtl"] .cb-submit { letter-spacing: 0; }
+
+@media (max-width: 600px) {
+  .cb-popup,
+  [dir="rtl"] .cb-popup {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    width: auto;
+    max-width: none;
+    padding: 18px 18px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cb-popup {
+    transform: none;
+    transition: opacity 0.01s linear, visibility 0s;
+  }
+  .cb-popup.is-visible { transition: opacity 0.01s linear, visibility 0s; }
+}

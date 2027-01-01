@@ -75,7 +75,21 @@ const I18N = {
     formReady: "Готовое сообщение сформировано. ",
     formLink: "открыть WhatsApp с запросом",
     menuOpen: "Открыть меню",
-    menuClose: "Закрыть меню"
+    menuClose: "Закрыть меню",
+    callback: {
+      title: "Обратный звонок",
+      text: "Оставьте свой номер телефона — наш менеджер свяжется с вами, чтобы уточнить наличие и актуальные условия поставки.",
+      placeholder: "+992 XX XXX XX XX",
+      button: "Заказать звонок",
+      note: "Заявка отправляется через WhatsApp.",
+      waLink: "Написать напрямую в WhatsApp",
+      close: "Закрыть",
+      phoneLabel: "Номер телефона",
+      errorEmpty: "Пожалуйста, укажите номер телефона.",
+      errorShort: "Проверьте номер: слишком мало цифр.",
+      msg: (phone) =>
+        "Здравствуйте! Прошу перезвонить по номеру: " + phone + " для уточнения наличия и условий поставки."
+    }
   },
 
   tg: {
@@ -126,7 +140,21 @@ const I18N = {
     formReady: "Паёми омода тартиб дода шуд. ",
     formLink: "кушодани WhatsApp бо дархост",
     menuOpen: "Кушодани меню",
-    menuClose: "Пӯшидани меню"
+    menuClose: "Пӯшидани меню",
+    callback: {
+      title: "Занги бозгашт",
+      text: "Рақами телефони худро гузоред — мутахассиси мо бо шумо тамос мегирад ва мавҷудият ва шароити таъминотро дақиқ мекунад.",
+      placeholder: "+992 XX XXX XX XX",
+      button: "Дархости занг",
+      note: "Дархост тавассути WhatsApp фиристода мешавад.",
+      waLink: "Мустақиман дар WhatsApp нависед",
+      close: "Пӯшидан",
+      phoneLabel: "Рақами телефон",
+      errorEmpty: "Лутфан рақами телефонро нависед.",
+      errorShort: "Рақамро санҷед: рақамҳо кам ҳастанд.",
+      msg: (phone) =>
+        "Салом! Лутфан ба рақами " + phone + " занг занед барои дақиқ кардани мавҷудият ва шароити таъминот."
+    }
   },
 
   fa: {
@@ -177,7 +205,21 @@ const I18N = {
     formReady: "پیام آماده ساخته شد. ",
     formLink: "باز کردن واتس‌اپ با درخواست",
     menuOpen: "باز کردن منو",
-    menuClose: "بستن منو"
+    menuClose: "بستن منو",
+    callback: {
+      title: "درخواست تماس",
+      text: "در صورت تمایل شماره تماس خود را وارد کنید تا همکاران ما برای اعلام موجودی و شرایط ارسال با شما تماس بگیرند.",
+      placeholder: "09XX XXX XXXX یا +992...",
+      button: "ثبت شماره و درخواست تماس",
+      note: "درخواست از طریق واتس‌اپ ارسال می‌شود.",
+      waLink: "ارسال مستقیم پیام در واتس‌اپ",
+      close: "بستن",
+      phoneLabel: "شماره تماس",
+      errorEmpty: "لطفاً شماره تماس را وارد کنید.",
+      errorShort: "شماره را بررسی کنید؛ تعداد ارقام کافی نیست.",
+      msg: (phone) =>
+        "سلام و وقت بخیر، لطفاً برای هماهنگی موجودی و شرایط ارسال با شماره " + phone + " تماس بگیرید."
+    }
   }
 };
 
@@ -509,6 +551,139 @@ function initMenu() {
   });
 }
 
+/* --- Всплывающая карточка «Обратный звонок» ------------------------------ */
+
+const CALLBACK_KEY = "ai_callback_dismissed_until";
+const CALLBACK_DELAY_MS = 1300;
+const CALLBACK_TTL_MS = 24 * 60 * 60 * 1000;
+
+function callbackDismissed() {
+  try {
+    const until = Number(window.localStorage.getItem(CALLBACK_KEY) || 0);
+    return Number.isFinite(until) && Date.now() < until;
+  } catch (e) {
+    return false;
+  }
+}
+
+function dismissCallback() {
+  try {
+    window.localStorage.setItem(CALLBACK_KEY, String(Date.now() + CALLBACK_TTL_MS));
+  } catch (e) {
+    /* localStorage недоступен (приватный режим) — карточка появится на следующей странице */
+  }
+}
+
+function initCallbackPopup() {
+  const cb = T.callback;
+  if (!cb || !document.body || document.getElementById("cbPopup")) return;
+  if (callbackDismissed()) return;
+
+  const phoneIcon =
+    '<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+  const waIcon =
+    '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>';
+
+  const popup = document.createElement("aside");
+  popup.className = "cb-popup";
+  popup.id = "cbPopup";
+  popup.setAttribute("role", "dialog");
+  popup.setAttribute("aria-modal", "false");
+  popup.setAttribute("aria-labelledby", "cbTitle");
+  popup.innerHTML =
+    '<button class="cb-close" type="button" aria-label="' + cb.close + '">&times;</button>' +
+    '<div class="cb-head">' +
+      '<span class="cb-icon" aria-hidden="true">' + phoneIcon + '</span>' +
+      '<h2 class="cb-title" id="cbTitle">' + cb.title + '</h2>' +
+    '</div>' +
+    '<p class="cb-text">' + cb.text + '</p>' +
+    '<form class="cb-form" novalidate>' +
+      '<label class="sr-only" for="cbPhone">' + cb.phoneLabel + '</label>' +
+      '<input class="cb-input" id="cbPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="' + cb.placeholder + '" required>' +
+      '<p class="cb-error" id="cbError" role="alert" hidden></p>' +
+      '<button class="btn btn-amber cb-submit" type="submit">' + cb.button + '</button>' +
+      '<p class="cb-note">' + cb.note + '</p>' +
+      '<a class="cb-wa" href="' + waLink("") + '">' + waIcon + '<span>' + cb.waLink + '</span></a>' +
+    '</form>';
+  document.body.appendChild(popup);
+
+  const form = popup.querySelector(".cb-form");
+  const input = popup.querySelector("#cbPhone");
+  const error = popup.querySelector("#cbError");
+  let visible = false;
+  let timer = null;
+  let closed = false;
+
+  const onKey = (event) => {
+    if (event.key === "Escape" && visible) close();
+  };
+  const onOutside = (event) => {
+    if (visible && !popup.contains(event.target)) close();
+  };
+
+  function close() {
+    if (closed) return;
+    closed = true;
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    visible = false;
+    dismissCallback();
+    document.removeEventListener("keydown", onKey);
+    document.removeEventListener("pointerdown", onOutside);
+    popup.classList.remove("is-visible");
+    setTimeout(() => {
+      if (popup.parentNode) popup.parentNode.removeChild(popup);
+    }, 380);
+  }
+
+  const showError = (message) => {
+    error.textContent = message;
+    error.hidden = false;
+    input.setAttribute("aria-invalid", "true");
+    input.focus();
+  };
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const raw = input.value.trim();
+    if (!raw) {
+      showError(cb.errorEmpty);
+      return;
+    }
+    const normalized = normalizeDigits(raw);
+    const digits = normalized.replace(/\D/g, "");
+    if (digits.length < 5) {
+      showError(cb.errorShort);
+      return;
+    }
+    error.hidden = true;
+    input.removeAttribute("aria-invalid");
+    /* Прямой переход в WhatsApp в том же окне (без новой вкладки) */
+    dismissCallback();
+    window.location.href = waLink(cb.msg(normalized));
+  });
+
+  input.addEventListener("input", () => {
+    if (!error.hidden) {
+      error.hidden = true;
+      input.removeAttribute("aria-invalid");
+    }
+  });
+
+  popup.querySelector(".cb-close").addEventListener("click", close);
+  document.addEventListener("keydown", onKey);
+  document.addEventListener("pointerdown", onOutside);
+
+  timer = setTimeout(() => {
+    timer = null;
+    if (closed) return;
+    visible = true;
+    popup.classList.add("is-visible");
+  }, CALLBACK_DELAY_MS);
+}
+
 /* --- Запуск -------------------------------------------------------------- */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -517,4 +692,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initCalculator();
   initForm();
   initMenu();
+  initCallbackPopup();
 });
